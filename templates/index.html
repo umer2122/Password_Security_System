@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Password Security System</title>
+
+<style>
+
+.progress{
+width:300px;
+background:#ddd;
+}
+
+.bar{
+height:20px;
+background:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>Password Security & Breach Detection System</h2>
+
+<form method="POST">
+
+<input type="password" name="password" placeholder="Enter password">
+
+<button type="submit">Check Password</button>
+
+</form>
+
+
+<form method="POST">
+
+<button name="generate">Generate Secure Password</button>
+
+</form>
+
+
+{% if generated %}
+
+<h3>Generated Password: {{generated}}</h3>
+
+{% endif %}
+
+
+
+{% if result %}
+
+<h3>Password Strength: {{result.strength}}</h3>
+
+<div class="progress">
+
+{% if result.strength == "Weak" %}
+<div class="bar" style="width:25%; background:red;"></div>
+
+{% elif result.strength == "Moderate" %}
+<div class="bar" style="width:50%; background:orange;"></div>
+
+{% elif result.strength == "Strong" %}
+<div class="bar" style="width:75%; background:blue;"></div>
+
+{% else %}
+<div class="bar" style="width:100%; background:green;"></div>
+{% endif %}
+
+</div>
+
+
+<h4>Entropy: {{result.entropy}} bits</h4>
+
+
+{% if result.feedback %}
+
+<h4>Recommendations</h4>
+
+<ul>
+
+{% for item in result.feedback %}
+
+<li>{{item}}</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+
+{% if result.patterns %}
+
+<h4>Pattern Warnings</h4>
+
+<ul>
+
+{% for p in result.patterns %}
+
+<li>{{p}}</li>
+
+{% endfor %}
+
+</ul>
+
+{% endif %}
+
+
+
+{% if result.breached %}
+
+<p style="color:red">
+Password found in breaches {{result.count}} times
+</p>
+
+{% else %}
+
+<p style="color:green">
+Password not found in breach database
+</p>
+
+{% endif %}
+
+{% endif %}
+
+</body>
+</html>
