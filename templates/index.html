@@ -4,25 +4,22 @@
 <head>
 <title>Password Security System</title>
 
-<style>
+<link rel="stylesheet" href="/static/style.css">
 
-.progress{
-width:300px;
-background:#ddd;
-}
-
-.bar{
-height:20px;
-background:green;
-}
-
-</style>
+<div style="text-align: right;">
+    <form action="/logout" method="GET">
+        <button type="submit" style="background:red;color:white;padding:8px 12px;border:none;cursor:pointer;">
+            Logout
+        </button>
+    </form>
+</div>
 
 </head>
 
 <body>
 
 <h2>Password Security & Breach Detection System</h2>
+
 
 <form method="POST">
 
