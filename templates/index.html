@@ -10,7 +10,7 @@
 
 <body>
 
-<!-- 🔴 Logout Button (Session termination) -->
+<!-- Logout Button (Session termination) -->
 <div style="text-align: right;">
     <form action="/logout" method="GET">
         <button type="submit" style="background:red;color:white;padding:8px 12px;border:none;cursor:pointer;">
@@ -21,37 +21,37 @@
 
 <h2>Password Security & Breach Detection System</h2>
 
-<!-- 🔐 Password input form -->
+<!-- Password input form -->
 <form method="POST">
     <input type="password" name="password" placeholder="Enter password">
     <button type="submit">Check Password</button>
 </form>
 
-<!-- 🎲 Password generator form -->
+<!-- Password generator form -->
 <form method="POST">
     <button name="generate">Generate Secure Password</button>
 </form>
 
-<!-- 📊 View logs button -->
+<!-- View logs button -->
 <a href="/logs">
     <button type="button">
         View Logs
     </button>
 </a>
 
-<!-- 🔑 Generated password display -->
+<!-- Generated password display -->
 {% if generated %}
     <h3>Generated Password: {{generated}}</h3>
 {% endif %}
 
-<!-- ⚠ Password reuse warning -->
+<!-- Password reuse warning -->
 {% if reuse_warning %}
     <p style="color: red; font-weight: bold;">
         {{ reuse_warning }}
     </p>
 {% endif %}
 
-<!-- 📈 Password analysis results -->
+<!-- Password analysis results -->
 {% if result %}
 
 <h3>Password Strength: {{result.strength}}</h3>
@@ -74,10 +74,10 @@
 
 </div>
 
-<!-- 🔢 Entropy display -->
+<!-- Entropy display -->
 <h4>Entropy: {{result.entropy}} bits</h4>
 
-<!-- 💡 Password improvement suggestions -->
+<!-- Password improvement suggestions -->
 {% if result.feedback %}
 <h4>Recommendations</h4>
 <ul>
@@ -97,7 +97,7 @@
 </ul>
 {% endif %}
 
-<!-- 🚨 Breach check result -->
+<!-- Breach check result -->
 {% if result.breached %}
     <p style="color:red">
         Password found in breaches {{result.count}} times

@@ -22,7 +22,7 @@ app.secret_key = "secret123"  # Secret key for session management
 create_tables()
 
 
-# 🔐 Login required decorator to protect routes
+# Login required decorator to protect routes
 def login_required(f):
     @wraps(f)
     def wrapper(*args, **kwargs):
@@ -33,7 +33,7 @@ def login_required(f):
     return wrapper
 
 
-# 🏠 Main route (Password checking dashboard)
+# Main route (Password checking dashboard)
 @app.route("/", methods=["GET", "POST"])
 @login_required
 def index():
@@ -91,7 +91,7 @@ def index():
     )
 
 
-# 🔑 Login route
+# Login route
 @app.route("/login", methods=["GET", "POST"])
 def login():
 
@@ -108,7 +108,7 @@ def login():
     return render_template("login.html")
 
 
-# 📝 Registration route
+# Registration route
 @app.route("/register", methods=["GET", "POST"])
 def register():
 
@@ -124,7 +124,7 @@ def register():
     return render_template("register.html")
 
 
-# 📊 Logs route (Protected)
+# Logs route (Protected)
 @app.route("/logs")
 @login_required
 def logs():
@@ -134,7 +134,7 @@ def logs():
     return render_template("logs.html", logs=data)
 
 
-# 🚪 Logout route
+# Logout route
 @app.route("/logout")
 @login_required
 def logout():
